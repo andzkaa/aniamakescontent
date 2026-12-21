@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Robię reklamy wideo i social media dla firm. Studio Content Lab w Szczecinie: strategia, scenariusz, plan zdjęciowy, publikacja.">
+<meta name="description" content="Tworzę reklamy wideo, prowadzę social media i opracowuję strategie marketingowe dla firm. Działam w Szczecinie i współpracuję z markami z całej Polski.">
 <meta name="keywords" content="reklamy wideo, content marketing, strategia contentowa, produkcja wideo Szczecin, kreacja reklam">
-<meta property="og:title" content="Ania Hawryluk-Wiraszka · Reklamy i social media dla firm · Studio Content Lab Szczecin">
-<meta property="og:description" content="Robię reklamy wideo i social media dla firm. Studio Content Lab w Szczecinie: strategia, scenariusz, plan zdjęciowy, publikacja.">
+<meta property="og:title" content="Ania Hawryluk-Wiraszka | Reklamy wideo i social media dla firm">
+<meta property="og:description" content="Od pierwszego pomysłu po gotową kampanię. Zobacz, jak tworzę reklamy, prowadzę social media i wykorzystuję AI w codziennej pracy.">
 <meta property="og:type" content="website">
-<title>Ania Hawryluk-Wiraszka · Reklamy i social media dla firm · Studio Content Lab Szczecin</title>
+<meta property="og:url" content="https://aniamakescontent.pl/">
+<meta property="og:locale" content="pl_PL">
+<title>Reklamy wideo i social media dla firm | Ania Hawryluk-Wiraszka</title>
+<link rel="canonical" href="https://aniamakescontent.pl/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1037,7 +1040,155 @@
     .animate, .reveal { opacity: 1; transform: none; animation: none; transition: none; }
     .timeline span { animation: none !important; }
   }
+  /* ─── Uzupełnienia: akapity, podtytuły, CTA w kaflach, podpowiedź formularza ─── */
+  .hero-subtitle p + p,
+  .portfolio-intro p + p,
+  .cta-subtitle p + p,
+  .service-desc p + p,
+  .channel-desc p + p { margin-top: 0.8em; }
+
+  .about-intro p + p { margin-top: 1em; }
+
+  .about-subhead {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 1.6em 0 0.6em;
+  }
+
+  .case-card-lead {
+    font-family: var(--font-head);
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .service-card .service-price { margin-bottom: 14px; }
+
+  .channel-card { display: flex; flex-direction: column; }
+  .channel-desc { flex: 1; }
+  .channel-desc .keyword { color: var(--violet); font-weight: 700; letter-spacing: 0.02em; }
+  .channel-card:hover .channel-desc .keyword { color: var(--ink); }
+
+  .channel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--violet);
+    transition: gap 0.3s;
+  }
+
+  .channel-card:hover .channel-cta { color: var(--ink); gap: 13px; }
+
+  .form-hint {
+    font-size: 0.8rem;
+    color: var(--muted-dark);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  .hero h1 { font-size: clamp(2.3rem, 5vw, 4rem); }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://aniamakescontent.pl/#ania",
+      "name": "Anna Hawryluk-Wiraszka",
+      "alternateName": "Ania Hawryluk-Wiraszka",
+      "url": "https://aniamakescontent.pl/",
+      "image": "https://aniamakescontent.pl/ania-portret.jpg",
+      "jobTitle": "Reklamy wideo i social media dla firm",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Studio Content Lab",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Szczecin",
+          "addressCountry": "PL"
+        }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Szczecin",
+        "addressCountry": "PL"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "Stowarzyszenie ON.AI"
+      },
+      "sameAs": [
+        "https://www.instagram.com/aniamakescontent/",
+        "https://www.linkedin.com/in/anna-hawryluk-wiraszka"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Produkcja reklam wideo",
+      "serviceType": "Produkcja reklam wideo",
+      "provider": {
+        "@id": "https://aniamakescontent.pl/#ania"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Polska"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 50000,
+          "maxPrice": 150000,
+          "priceCurrency": "PLN"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Prowadzenie social mediów dla firm",
+      "serviceType": "Obsługa social mediów",
+      "provider": {
+        "@id": "https://aniamakescontent.pl/#ania"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Polska"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Strategia content marketingowa",
+      "serviceType": "Strategia content marketingowa",
+      "provider": {
+        "@id": "https://aniamakescontent.pl/#ania"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Polska"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 2500,
+          "priceCurrency": "PLN"
+        }
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -1047,7 +1198,7 @@
   <div class="nav-links">
     <a href="#portfolio">Portfolio</a>
     <a href="#uslugi">Usługi</a>
-    <a href="#omnie">O mnie</a>
+    <a href="#omnie">O&nbsp;mnie</a>
     <a href="#kontakt">Kontakt</a>
   </div>
 </nav>
@@ -1059,27 +1210,28 @@
       <div class="hero-text">
         <div class="hero-tag animate animate-d1">Studio Content Lab · Szczecin</div>
         <h1 class="animate animate-d2">
-          Robię reklamy<br>
-          i&nbsp;social media<br>
-          <em>dla firm.</em>
+          Tworzę reklamy.<br>
+          Prowadzę social&nbsp;media.<br>
+          <em>Dla firm takich jak&nbsp;Twoja.</em>
         </h1>
-        <p class="hero-subtitle animate animate-d3">
-          Studio Content Lab w&nbsp;Szczecinie. Prowadzę projekt od briefu i&nbsp;scenariusza, przez plan zdjęciowy, po publikację. Reklamy nagrywamy z&nbsp;ekipą na planie, a&nbsp;AI ogarnia mi zaplecze.
-        </p>
+        <div class="hero-subtitle animate animate-d3">
+          <p>Cześć, jestem Ania. Pomagam markom opowiadać o&nbsp;tym, co robią, docierać do nowych klientów i&nbsp;sprzedawać w&nbsp;internecie. Opracowuję strategie, piszę scenariusze i&nbsp;razem z&nbsp;ekipą realizuję produkcje wideo.</p>
+          <p>Na co dzień pracuję w&nbsp;Szczecinie, a&nbsp;moje projekty trafiają do odbiorców w&nbsp;całej Polsce.</p>
+        </div>
         <div class="hero-ctas animate animate-d4">
           <a href="#kontakt" class="btn-primary">
-            Wyślij brief
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            Porozmawiajmy o&nbsp;współpracy
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
-          <a href="https://instagram.com/aniamakescontent" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <a href="https://www.instagram.com/aniamakescontent/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
             Zobacz na Instagramie
           </a>
         </div>
       </div>
       <div class="hero-photo animate animate-d3">
-        <img src="ania-portret.jpg" width="900" height="1350" alt="Ania Hawryluk-Wiraszka — reklamy i content, Studio Content Lab Szczecin">
+        <img src="ania-portret.jpg" width="900" height="1350" alt="Ania Hawryluk-Wiraszka w czarnej koszulce, z założonymi rękami, uśmiecha się na jasnoszarym tle">
       </div>
     </div>
     <div class="timeline-wrap animate animate-d5" aria-hidden="true">
@@ -1095,27 +1247,29 @@
     <span class="section-tag reveal">Portfolio</span>
     <h2 class="section-title reveal">Filmy i <em>reklamy</em> wideo</h2>
 
-    <p class="portfolio-intro reveal">
-      Reklamy, filmy i&nbsp;social media dla firm. Prowadzę projekt od briefu i&nbsp;koncepcji, przez scenariusz i&nbsp;nagranie, po publikację i&nbsp;optymalizację. Robię też zdjęcia produktowe i&nbsp;lifestylowe.
-    </p>
+    <div class="portfolio-intro reveal">
+      <p>Od kampanii reklamowych dla marek odzieżowych, przez kulisy pracy znanego rysownika, aż po komunikację jednej z&nbsp;największych inwestycji portowych w&nbsp;Polsce.</p>
+      <p>Każdy z&nbsp;tych projektów zaczyna się od rozmowy. O&nbsp;tym, co chcemy pokazać, do kogo dotrzeć i&nbsp;co odbiorca ma zapamiętać.</p>
+      <p>Później przychodzi czas na scenariusz, plan zdjęciowy i&nbsp;publikację.</p>
+    </div>
 
     <!-- Etykiety -->
     <div class="ugc-badges reveal">
       <div class="ugc-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
         Reklamy wideo
       </div>
       <div class="ugc-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
         Social media
       </div>
       <div class="ugc-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
-        Scenariusze
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5"/></svg>
+        Produkcja filmowa
       </div>
       <div class="ugc-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-2 4h12z"/></svg>
-        Wideo + Zdjęcia
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-2 4h12z"/></svg>
+        Fotografia
       </div>
     </div>
 
@@ -1255,29 +1409,25 @@
 
     <div class="portfolio-grid reveal">
 
-      <div class="case-card">
-        <div class="case-card-tag">PR · Kampania</div>
-        <div class="case-card-title">Projekt infrastrukturalny — HS Concept</div>
-        <div class="case-card-desc">
-          Komunikacja jednego z&nbsp;największych projektów infrastrukturalnych w&nbsp;Polsce: strategia, scenariusze, podcast wideo i&nbsp;social media. Realizacja z&nbsp;agencją HS Concept.
-        </div>
-      </div>
+      <article class="case-card">
+        <div class="case-card-tag">Projekt infrastrukturalny · HS Concept</div>
+        <h3 class="case-card-title">Przylądek Pomerania</h3>
+        <p class="case-card-lead">Jak opowiedzieć o&nbsp;budowie portu, żeby zainteresować również tych, którzy na co dzień nie mają nic wspólnego z&nbsp;gospodarką morską?</p>
+        <p class="case-card-desc">Wspólnie z&nbsp;HS Concept pracuję nad komunikacją projektu Przylądek Pomerania. Współtworzę strategię, przygotowuję scenariusze, uczestniczę w&nbsp;realizacji podcastów wideo i&nbsp;prowadzę social media.</p>
+      </article>
 
-      <div class="case-card">
-        <div class="case-card-tag">Kampania filmowa</div>
-        <div class="case-card-title">Robert Dymkowski — kampania ALS</div>
-        <div class="case-card-desc">
-          Kampania filmowa z Robertem Dymkowskim dotycząca ALS. Strategia komunikacji, scenariusz, kierunek kreatywny.
-        </div>
-      </div>
+      <article class="case-card">
+        <div class="case-card-tag">Kampania społeczna</div>
+        <h3 class="case-card-title">Robert Dymkowski – kampania ALS</h3>
+        <p class="case-card-desc">Kampania filmowa z&nbsp;Robertem Dymkowskim dotycząca ALS. Strategia komunikacji, scenariusz, kierunek kreatywny.</p>
+      </article>
 
-      <div class="case-card">
-        <div class="case-card-tag">Social media · Abonament</div>
-        <div class="case-card-title">Henryk Sawka — social media</div>
-        <div class="case-card-desc">
-          Prowadzę social media Henryka Sawki: strategia, nagrania, publikacje i&nbsp;promocja sklepu sawka.pl.
-        </div>
-      </div>
+      <article class="case-card">
+        <div class="case-card-tag">Social media · E-commerce</div>
+        <h3 class="case-card-title">Henryk Sawka</h3>
+        <p class="case-card-lead">Jak przenieść charakterystyczny humor Henryka Sawki z&nbsp;kartki papieru do mediów społecznościowych?</p>
+        <p class="case-card-desc">Prowadzę komunikację Galerii Henryka Sawki. Planuję publikacje, nagrywam rolki, pokazuję kulisy pracy artysty i&nbsp;przygotowuję kampanie reklamowe wspierające sprzedaż w&nbsp;sklepie sawka.pl.</p>
+      </article>
 
     </div>
     <div class="timeline-wrap reveal" aria-hidden="true">
@@ -1289,53 +1439,59 @@
 <!-- SERVICES -->
 <section id="uslugi" class="bg-paper">
   <div class="section-inner">
-    <span class="section-tag reveal">Usługi</span>
-    <h2 class="section-title reveal">Co robię</h2>
+    <span class="section-tag reveal">Współpraca</span>
+    <h2 class="section-title reveal">Co mogę zrobić dla <em>Twojej marki?</em></h2>
     <div class="services-grid reveal">
 
       <div class="service-card">
         <div class="service-number">01</div>
-        <div class="service-name">Reklamy wideo dla marek</div>
+        <h3 class="service-name">Produkcja reklam wideo</h3>
         <div class="service-desc">
-          Strategia, koncepcja, scenariusz i&nbsp;kierunek kreatywny. Nagrywamy z&nbsp;ekipą na planie, produkcję realizujemy w&nbsp;Szczecinie. Biorę 2–4 kampanie rocznie, żeby każdej dać pełną uwagę.
+          <p>Masz produkt, usługę albo pomysł na kampanię? Zajmę się jej przygotowaniem i&nbsp;realizacją.</p>
+          <p>Opracuję koncepcję kreatywną, napiszę scenariusz i&nbsp;wspólnie z&nbsp;ekipą filmową zrealizuję reklamę. Zadbam o&nbsp;to, żeby gotowy materiał pasował do Twojej marki i&nbsp;miejsc, w&nbsp;których będzie wyświetlany.</p>
+        </div>
+        <div class="service-price">
+          50 000–150 000 zł <span>/ projekt</span>
         </div>
         <a href="#kontakt" class="service-cta">
           Wyślij brief
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <div class="service-price" style="margin-top: 20px;">
-          50 000 – 150 000 zł <span>/ projekt</span>
-        </div>
       </div>
 
       <div class="service-card">
         <div class="service-number">02</div>
-        <div class="service-name">Social media dla firm</div>
+        <h3 class="service-name">Prowadzenie social mediów dla firm</h3>
         <div class="service-desc">
-          Strategia, nagrania w&nbsp;firmie i&nbsp;na planie, rolki i&nbsp;publikacje, raport co miesiąc. Abonament od 3 miesięcy, bo wcześniej nie widać, co działa.
+          <p>Przyjeżdżam do Twojej firmy, poznaję ludzi, produkty i&nbsp;codzienną pracę zespołu. To właśnie tam najczęściej znajduję najlepsze pomysły na rolki i&nbsp;posty.</p>
+          <p>Przygotowuję strategię komunikacji, organizuję nagrania, tworzę materiały i&nbsp;prowadzę profile w&nbsp;mediach społecznościowych. Co miesiąc analizuję wyniki i&nbsp;planuję kolejne działania.</p>
+          <p>Minimalny okres współpracy to 3 miesiące.</p>
+        </div>
+        <div class="service-price">
+          Wycena indywidualna
         </div>
         <a href="#kontakt" class="service-cta">
           Porozmawiajmy
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <div class="service-price" style="margin-top: 20px;">
-          od 6 000 zł netto <span>/ miesiąc</span>
-        </div>
       </div>
 
       <div class="service-card">
         <div class="service-number">03</div>
-        <div class="service-name">Strategia contentowa</div>
+        <h3 class="service-name">Strategia content marketingowa</h3>
         <div class="service-desc">
-          Audyt kont, plan na 90 dni i&nbsp;kalendarz publikacji. Wiesz, co nagrywać, kiedy publikować i&nbsp;po czym poznać, że działa. Dla marek osobistych i&nbsp;małych zespołów marketingowych.
+          <p>Masz firmę, publikujesz w&nbsp;internecie, ale wciąż zastanawiasz się, co wrzucić jutro?</p>
+          <p>Przeanalizuję Twoje profile i&nbsp;dotychczasową komunikację. Przygotuję strategię na 90 dni, konkretne pomysły na treści oraz kalendarz publikacji.</p>
+          <p>Po naszej współpracy będziesz wiedzieć, co nagrywać, kiedy publikować i&nbsp;jak sprawdzać efekty swoich działań.</p>
+          <p>To rozwiązanie dla marek osobistych, przedsiębiorców i&nbsp;małych zespołów marketingowych.</p>
         </div>
-        <a href="#kontakt" class="service-cta">
-          Skontaktuj się
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <div class="service-price" style="margin-top: 20px;">
+        <div class="service-price">
           od 2 500 zł <span>/ pakiet</span>
         </div>
+        <a href="#kontakt" class="service-cta">
+          Zamów strategię
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
 
     </div>
@@ -1348,24 +1504,23 @@
 <!-- ABOUT -->
 <section class="about bg-paper-2" id="omnie">
   <div class="section-inner">
-    <span class="section-tag reveal">O mnie</span>
-    <h2 class="section-title reveal">Ania Hawryluk-Wiraszka</h2>
+    <span class="section-tag reveal">Po drugiej stronie kamery</span>
+    <h2 class="section-title reveal">Cześć, jestem <em>Ania.</em></h2>
     <div class="about-intro reveal">
-      <p>Robię reklamy i social media dla firm. Od briefu i scenariusza, przez plan zdjęciowy, po publikację. Reklamy dla klientów tworzymy z ekipą w Studio Content Lab w Szczecinie.</p>
-      <p style="margin-top: 1em;">Pracowałam między innymi przy:<br>
-      → PR jednego z największych projektów infrastrukturalnych w Polsce (z agencją HS Concept)<br>
-      → kampanii filmowej z Robertem Dymkowskim (ALS)<br>
-      → współpracach z Henrykiem Sawką</p>
-      <p style="margin-top: 1em;">Na Instagramie <strong>@aniamakescontent</strong> (~14,8k obserwujących) pokazuję, jak AI pomaga mi ogarnąć pracę i życie.</p>
-      <p style="margin-top: 1em;">W dzień jestem na planie albo w&nbsp;studiu podcastowym. Do tego dwójka dzieci.<br>
-      W nocy pracują moi agenci AI. O 02:17 montują rolki, o 07:12 mam na telefonie plan dnia. Rano sprawdzam, co zrobili, i poprawiam.</p>
-      <p style="margin-top: 1em;">Pokazuję to krok po kroku. Tak, żeby po jednym poście dało się wypróbować coś u siebie.</p>
+      <p>Jednego dnia nagrywam w&nbsp;porcie, drugiego w&nbsp;galerii Henryka Sawki, a&nbsp;kolejnego między rzędami winorośli. Czasem sama jestem ciekawa, gdzie będę pracować w&nbsp;przyszłym tygodniu.</p>
+      <p>I&nbsp;właśnie to najbardziej lubię w&nbsp;swojej pracy.</p>
+      <p>Nazywam się Ania Hawryluk-Wiraszka. Zajmuję się marketingiem, produkcją reklam wideo i&nbsp;prowadzeniem mediów społecznościowych dla firm. Mieszkam w&nbsp;Szczecinie i&nbsp;stąd realizuję projekty dla marek z&nbsp;różnych branż.</p>
+      <p>Na co dzień współpracuję z&nbsp;HS Concept Studio i&nbsp;jestem wiceprezeską Stowarzyszenia ON.AI.</p>
+      <h3 class="about-subhead">A&nbsp;po godzinach?</h3>
+      <p>O&nbsp;2:17 w&nbsp;nocy, kiedy śpię, na moim komputerze może już trwać montaż kolejnej rolki. Rano na telefonie czeka na mnie plan dnia przygotowany przez agenta AI.</p>
+      <p>Tak wygląda moja nocna zmiana.</p>
+      <p>Na Instagramie pokazuję kulisy swojej pracy, eksperymenty ze sztuczną inteligencją i&nbsp;to, jak krok po kroku buduję życie zawodowe, którego kiedyś sama szukałam.</p>
     </div>
 
     <div class="stats-grid reveal">
       <div class="stat-item">
         <div class="stat-number">650K</div>
-        <div class="stat-label">Wyświetleń w 30 dni</div>
+        <div class="stat-label">Wyświetleń w&nbsp;30 dni</div>
       </div>
       <div class="stat-item">
         <div class="stat-number">287K</div>
@@ -1381,7 +1536,7 @@
       </div>
       <div class="stat-item">
         <div class="stat-number">+4716%</div>
-        <div class="stat-label">Wzrost aktywności w profilu</div>
+        <div class="stat-label">Wzrost aktywności w&nbsp;profilu</div>
       </div>
       <div class="stat-item">
         <div class="stat-number">14,8K</div>
@@ -1414,26 +1569,29 @@
         <ul class="credential-list">
           <li>Założycielka Studio Content Lab</li>
           <li>Wiceprezeska Stowarzyszenia ON.AI</li>
-          <li>Współorganizatorka „AI przy kawie” w&nbsp;Szczecinie</li>
-          <li>Współorganizatorka Pionierek Profilaktyki</li>
-          <li>Autorka <a href="https://www.naffy.io/your-twin-mind/pakiet-startowy-50-promptow-do-chatgpt-plan-dom-praca-maile-cv-rolki-UQU" target="_blank" rel="noopener noreferrer">„50 promptów do ChatGPT”</a></li>
+          <li>Współorganizatorka wydarzeń „AI przy kawie”</li>
+          <li>Współorganizatorka „Pionierek Profilaktyki”</li>
+          <li>Autorka publikacji <a href="https://www.naffy.io/your-twin-mind/pakiet-startowy-50-promptow-do-chatgpt-plan-dom-praca-maile-cv-rolki-UQU" target="_blank" rel="noopener noreferrer">„50 promptów do ChatGPT”</a></li>
         </ul>
       </div>
       <div class="credential-block">
-        <h3>Scena</h3>
+        <h3>Media i&nbsp;wystąpienia</h3>
         <ul class="credential-list">
-          <li>Prelegentka na konferencjach i debatach</li>
-          <li>Komentarze o&nbsp;AI w&nbsp;mediach, m.in. w&nbsp;Polsacie</li>
+          <li>Wystąpienia na konferencjach i&nbsp;udział w&nbsp;debatach</li>
+          <li>Komentarze eksperckie na temat AI, m.in. w&nbsp;Polsacie</li>
           <li>Prowadzenie podcastu</li>
+          <li>Wystąpienia radiowe i&nbsp;telewizyjne</li>
         </ul>
       </div>
       <div class="credential-block">
-        <h3>Kompetencje</h3>
+        <h3>Specjalizacje</h3>
         <ul class="credential-list">
-          <li>Reklamy wideo od briefu do publikacji</li>
+          <li>Produkcja filmów reklamowych</li>
           <li>Prowadzenie social mediów dla firm</li>
-          <li>Scenariusze i&nbsp;kierunek kreatywny</li>
-          <li>Strategia contentowa pod sprzedaż</li>
+          <li>Strategie marketingowe i&nbsp;komunikacja marek</li>
+          <li>Scenariusze i&nbsp;koncepcje kreatywne</li>
+          <li>Wykorzystanie AI w&nbsp;marketingu</li>
+          <li>Automatyzacja procesów</li>
         </ul>
       </div>
     </div>
@@ -1447,7 +1605,7 @@
 <section class="philosophy bg-lavender">
   <div class="section-inner reveal">
     <p class="philosophy-quote">
-      „Tworzę komunikację, która buduje zaufanie, porządkuje przekaz marki i&nbsp;sprzedaje.”
+      „Najlepsze pomysły na marketing często znajduję tam, gdzie właściciel firmy widzi po prostu kolejny dzień w&nbsp;pracy.”
     </p>
     <p class="philosophy-author">— Ania Hawryluk-Wiraszka</p>
     <div class="timeline-wrap" aria-hidden="true">
@@ -1460,22 +1618,28 @@
 <section id="kanaly" class="bg-paper">
   <div class="section-inner">
     <span class="section-tag reveal">Tu mnie znajdziesz</span>
-    <h2 class="section-title reveal">Najnowsze testy i kulisy<br>publikuję <em>tutaj</em></h2>
+    <h2 class="section-title reveal">Zajrzyj za <em>kulisy</em> mojej pracy</h2>
     <div class="channels-grid reveal">
 
-
-      <a href="https://instagram.com/aniamakescontent" target="_blank" rel="noopener noreferrer" class="channel-card">
+      <a href="https://www.instagram.com/aniamakescontent/" target="_blank" rel="noopener noreferrer" class="channel-card">
         <span class="channel-icon">01</span>
-        <div class="channel-name">Instagram</div>
+        <h3 class="channel-name">Instagram</h3>
         <div class="channel-handle">@aniamakescontent</div>
-        <div class="channel-desc">Trzy razy w&nbsp;tygodniu: kulisy z&nbsp;planów, moja nocna zmiana z&nbsp;AI i&nbsp;karuzele „AI po mojemu”.</div>
+        <div class="channel-desc">
+          <p>Pokazuję, jak powstają reklamy, co dzieje się za kamerą i&nbsp;które zadania udało mi się oddać sztucznej inteligencji. Dzielę się też rozwiązaniami, które możesz wykorzystać we własnej pracy.</p>
+        </div>
+        <span class="channel-cta">Zajrzyj na Instagram <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
 
-      <a href="https://instagram.com/aniamakescontent" target="_blank" rel="noopener noreferrer" class="channel-card">
+      <a href="https://www.instagram.com/aniamakescontent/" target="_blank" rel="noopener noreferrer" class="channel-card">
         <span class="channel-icon">02</span>
-        <div class="channel-name">NOCNA</div>
-        <div class="channel-handle">PDF o&nbsp;mojej nocnej zmianie</div>
-        <div class="channel-desc">Napisz NOCNA pod moim postem na Instagramie, a&nbsp;wyślę Ci, jak pracują moi agenci.</div>
+        <h3 class="channel-name">Nocna zmiana</h3>
+        <div class="channel-handle">Bezpłatny PDF o&nbsp;moich agentach AI</div>
+        <div class="channel-desc">
+          <p>Co dzieje się na moim komputerze o&nbsp;2:17 w&nbsp;nocy? Poznaj moich agentów AI i&nbsp;sprawdź, jak możesz stworzyć własnego pomocnika w&nbsp;ChatGPT lub Claude.</p>
+          <p>Napisz <strong class="keyword">NOCNA</strong> w&nbsp;komentarzu pod moją publikacją na Instagramie, a&nbsp;wyślę Ci bezpłatny PDF.</p>
+        </div>
+        <span class="channel-cta">Poznaj moją nocną zmianę <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
 
     </div>
@@ -1489,10 +1653,12 @@
 <section class="cta-section on-dark" id="kontakt">
   <div class="section-inner">
     <span class="section-tag">Kontakt</span>
-    <h2 class="section-title reveal">Współpraca</h2>
-    <p class="cta-subtitle reveal">
-      Pracuję z&nbsp;firmami z&nbsp;całej Polski. W&nbsp;Szczecinie spotykamy się na kawę albo od razu na planie.
-    </p>
+    <h2 class="section-title reveal">Co chodzi Ci <em>po głowie?</em></h2>
+    <div class="cta-subtitle reveal">
+      <p>Nowa kampania reklamowa? Regularne prowadzenie social mediów? A&nbsp;może masz pomysł, ale jeszcze nie wiesz, jak się za niego zabrać?</p>
+      <p>Opowiedz mi o&nbsp;swojej firmie i&nbsp;o&nbsp;tym, co chcesz osiągnąć. Wspólnie ustalimy, od czego warto zacząć.</p>
+      <p>Pracuję z&nbsp;firmami z&nbsp;całej Polski. Jeśli jesteś ze Szczecina, możemy zacząć od kawy.</p>
+    </div>
     <div class="contact-layout reveal">
       <div class="contact-info">
         <p class="contact-detail"><span class="contact-label">Studio</span>Content Lab · Szczecin</p>
@@ -1502,41 +1668,44 @@
       </div>
       <form class="contact-form" action="mailto:aniamakescontent@gmail.com" method="post" enctype="text/plain">
         <div class="form-group">
-          <label for="imie">Imię</label>
-          <input type="text" id="imie" name="imie" placeholder="Anna" required>
+          <label for="imie">Imię i&nbsp;nazwisko</label>
+          <input type="text" id="imie" name="imie_i_nazwisko" placeholder="Anna Kowalska" autocomplete="name" required>
         </div>
         <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="anna@marka.pl" required>
+          <label for="email">Adres e-mail</label>
+          <input type="email" id="email" name="email" placeholder="anna@marka.pl" autocomplete="email" required>
         </div>
         <div class="form-group">
-          <label for="marka">Marka / firma</label>
-          <input type="text" id="marka" name="marka" placeholder="Nazwa marki lub firmy">
-        </div>
-        <div class="form-group">
-          <label for="projekt">Krótki opis projektu</label>
-          <textarea id="projekt" name="projekt" rows="3" placeholder="Czego szukasz? Reklama wideo, social media, strategia?"></textarea>
+          <label for="marka">Nazwa firmy</label>
+          <input type="text" id="marka" name="nazwa_firmy" placeholder="Nazwa marki lub firmy" autocomplete="organization">
         </div>
         <div class="form-group">
           <label for="potrzeba">Czego potrzebujesz?</label>
           <select id="potrzeba" name="czego_potrzebujesz">
             <option value="" disabled selected>Wybierz</option>
-            <option>Reklama wideo</option>
-            <option>Social media w abonamencie</option>
-            <option>Strategia contentowa</option>
-            <option>Coś innego</option>
+            <option>Produkcja reklamy wideo</option>
+            <option>Stała obsługa social mediów</option>
+            <option>Strategia content marketingowa</option>
+            <option>Inny rodzaj współpracy</option>
+            <option>Potrzebuję pomocy w&nbsp;wyborze</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="budzet">Budżet</label>
-          <select id="budzet" name="budzet">
+          <label for="budzet">Jaki budżet planujesz?</label>
+          <select id="budzet" name="budzet" aria-describedby="budzet-hint">
             <option value="" disabled selected>Wybierz przedział</option>
-            <option>do 5 000 zł</option>
-            <option>5 000 – 15 000 zł</option>
-            <option>15 000 – 50 000 zł</option>
-            <option>powyżej 50 000 zł</option>
-            <option>nie wiem jeszcze</option>
+            <option>Do 5 000 zł</option>
+            <option>Powyżej 5 000 do 15 000 zł</option>
+            <option>Powyżej 15 000 do 50 000 zł</option>
+            <option>Powyżej 50 000 do 100 000 zł</option>
+            <option>Powyżej 100 000 zł</option>
+            <option>Jeszcze nie wiem</option>
           </select>
+          <p class="form-hint" id="budzet-hint">W&nbsp;przypadku stałej obsługi social mediów podaj budżet miesięczny.</p>
+        </div>
+        <div class="form-group">
+          <label for="projekt">Opowiedz mi o&nbsp;swoim projekcie</label>
+          <textarea id="projekt" name="projekt" rows="4" placeholder="Czym zajmuje się Twoja firma? Co chcesz wypromować? Kiedy planujesz rozpocząć działania?"></textarea>
         </div>
         <button type="submit" class="form-submit">Wyślij brief →</button>
       </form>

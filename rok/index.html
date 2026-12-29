@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mój 2027, planer za darmo</title>
+<meta name="description" content="Planer na 2027 rok na jednej stronie: trzy rzeczy na dziś, posty na tydzień, cele i kasa w liczbach.">
+
+<meta name="theme-color" content="#C6BDFB">
+<link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/czcionki/czcionki.css"><link rel="stylesheet" href="/rok/styl.css">
+</head><body>
+<header><a href="/">Ania Hawryluk</a></header>
+<main>
+<div class="dwa"><div>
+<h1>Cały 2027 na jednej stronie.</h1>
+<p class="lead">Trzy rzeczy na dziś, posty na ten tydzień, cele i kasa w liczbach. Otwierasz w przeglądarce, nic nie instalujesz.</p>
+<form id="zapis" novalidate>
+<label><b>Na jaki mail wysłać planer?</b><input type="email" id="mail" name="email" autocomplete="email" inputmode="email" required placeholder="twoj@mail.pl"></label>
+<label class="pulapka" aria-hidden="true">Zostaw puste<input type="text" id="strona" tabindex="-1" autocomplete="off"></label>
+<label class="zgoda"><input type="checkbox" id="zgoda" required><span>Chcę dostawać mailem newsletter „AI po mojemu” od Anny Hawryluk-Wiraszka (Content Lab), w tym informacje o jej produktach i usługach. Zgodę mogę wycofać w każdej chwili.</span></label>
+<button id="wyslij">Wyślij mi planer</button>
+<p id="blad" role="alert"></p>
+<p class="drobne">Planer dostają osoby zapisane na newsletter. Piszę w nim, jak AI pomaga mi w pracy i w domu, na własnych przykładach. Wypisujesz się jednym kliknięciem w stopce każdego maila, a planer zostaje u Ciebie. Twoimi danymi administruje Anna Hawryluk-Wiraszka, Content Lab. Szczegóły są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
+</form></div>
+<div class="kadr"><video src="planer.mp4" poster="planer.jpg" autoplay muted loop playsinline aria-label="Animacja: 365 kafelków układa się w liczbę 2027"></video></div></div>
+<script>
+{
+/* Dwa numery z MailerLite (Forms, Embedded forms, zakładka HTML). Są jawne, to nie hasła. */
+const KONTO='', FORMULARZ='';
+const $=i=>document.getElementById(i),gotowe=KONTO&&FORMULARZ;
+if(!gotowe){$('wyslij').disabled=true;$('blad').textContent='Zapisy ruszą za chwilę.'}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('video').pause();
+$('zapis').onsubmit=async e=>{
+  e.preventDefault();if(!gotowe)return;
+  const m=$('mail').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(m)){$('blad').textContent='Sprawdź adres, coś się w nim nie zgadza.';$('mail').focus();return}
+  if(!$('zgoda').checked){$('blad').textContent='Zaznacz zgodę na newsletter. Bez niej nie mogę Ci nic wysłać.';$('zgoda').focus();return}
+  $('blad').textContent='';$('wyslij').disabled=true;$('wyslij').textContent='Wysyłam…';
+  const d=new FormData();d.append('fields[email]',m);d.append('ml-submit','1');d.append('anticsrf','true');
+  let ok=true;
+  if(!$('strona').value)try{
+    const o=await fetch(`https://assets.mailerlite.com/jsonp/${KONTO}/forms/${FORMULARZ}/subscribe`,{method:'POST',body:d});
+    const j=await o.json().catch(()=>null);ok=o.ok&&j?.success!==false;
+  }catch(x){ok=navigator.onLine}
+  if(ok){location.href='/rok/sprawdz-maila/';return}
+  $('blad').textContent='Nie udało się zapisać. Spróbuj jeszcze raz za minutę.';$('wyslij').disabled=false;$('wyslij').textContent='Wyślij mi planer';
+};
+}
+</script>
+</main>
+<footer><span>© 2026 Content Lab Anna Hawryluk-Wiraszka, Szczecin, NIP 8522533314</span><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="https://www.instagram.com/aniamakescontent/">@aniamakescontent</a></footer>
+</body></html>

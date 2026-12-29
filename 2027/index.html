@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mój 2027</title>
+<meta name="description" content="Planer na 2027 rok na jednej stronie. Od Ani, @aniamakescontent.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1B24">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/czcionki/czcionki.css">
+<style>
+/* Paleta aniamakescontent 2027: lawenda, grafit, złamana biel, głęboki fiolet */
+:root{color-scheme:light;--lav:#C6BDFB;--graf:#1B1B24;--biel:#F6F5F1;--fio:#6354A8;--g:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--graf);color:var(--graf);font:16px/1.5 Inter,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;letter-spacing:-.01em}p{margin:0}
+.mono{font:500 14px/1.4 "IBM Plex Mono",monospace}
+section{padding:clamp(36px,5vw,72px) var(--g)}section>*{max-width:1240px;margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--graf);color:var(--biel);font-weight:600;cursor:pointer}
+button.lek{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button.iks{min-width:44px;padding:0;background:none;color:inherit;font-size:20px;opacity:.6}button.iks:hover{opacity:1}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;font-weight:400;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:#fff;color:var(--graf)}
+input[type=checkbox]{appearance:none;flex:none;width:30px;height:30px;margin:7px;border:2.5px solid currentColor;border-radius:9px;cursor:pointer;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--fio);border-color:var(--fio)}
+input[type=checkbox]:checked::after{content:"";width:8px;height:14px;margin-top:-4px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+:focus-visible{outline:3px solid var(--fio);outline-offset:2px}.ciemne :focus-visible{outline-color:#fff}
+.glowa{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.rzad{display:flex;gap:8px;align-items:center}.rzad>input[type=text]{flex:1}
+label.pole{display:grid;gap:4px;font-size:14px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#gora{position:relative;height:clamp(210px,33vw,48vh);background:radial-gradient(70% 80% at 50% 45%,#6354A88c,#6354A800 78%),var(--graf);color:var(--biel);transition:height 1s cubic-bezier(.7,0,.2,1);overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+#zapas{position:absolute;inset:0;display:none;place-items:center;font:700 26vw/1 "Space Grotesk",sans-serif;color:var(--lav)}
+#wstep{display:none;position:absolute;left:var(--g);right:var(--g);bottom:6vh;pointer-events:none}
+#wstep h1{font-size:clamp(38px,5vw,84px)}#wstep p{font-size:clamp(17px,1.6vw,26px);color:var(--lav);margin-top:8px;min-height:1.5em}
+#os{position:relative;height:2px;background:#C6BDFB55;margin:20px 0 12px}#os i{position:absolute;top:-7px;width:4px;height:16px;margin-left:-2px;background:var(--lav)}
+#wstep .rzad{justify-content:space-between}
+#wejdz{position:absolute;right:0;bottom:64px;pointer-events:auto;background:var(--lav);color:var(--graf);font-size:17px;min-height:52px;padding:0 26px;border-radius:26px}
+body.wstep{overflow:hidden}body.wstep #gora{height:100vh;height:100dvh}body.wstep #wstep{display:block}body.wstep #pasek,body.wstep main{visibility:hidden}
+@media (max-width:700px){body.wstep #wstep{bottom:5vh}#wejdz{position:static;margin-top:18px}}
+#pasek{color:var(--biel);padding:4px var(--g) 28px}#pasek>div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+#pasek h1{font-size:clamp(34px,4.4vw,52px)}#pasek p{color:var(--lav)}
+</style>
+<header class="ciemne">
+<div id="gora"><canvas id="c" aria-label="Mapa roku: 365 dni ułożonych w liczbę 2027"></canvas><div id="zapas">2027</div>
+<div id="wstep"><h1 id="tyt">Styczeń</h1><p id="pod"></p><button id="wejdz">Pomiń</button><div id="os"><i id="znak"></i></div><div class="rzad mono"><span>@aniamakescontent</span><span id="licz">000/365</span></div></div></div>
+<div id="pasek"><div><h1>Mój 2027</h1><p id="stan"></p></div></div>
+</header>
+<main>
+<div id="przyp" hidden><span>Dawno nie było kopii zapasowej.</span><button id="prT">Pobierz teraz</button><button id="prN">Później</button></div>
+<p id="ig" hidden style="background:var(--fio);color:#fff;padding:16px var(--g);font-weight:600">Jesteś w przeglądarce wbudowanej w aplikację. Zanim coś wpiszesz, otwórz aniamakescontent.pl/2027 w Safari albo Chrome, bo inaczej wpisy zostaną tutaj.</p>
+
+<style>
+#dzis{background:var(--lav)}
+#rzeczy{display:grid;gap:10px}#rzeczy .rzad{background:#fff;border-radius:18px;padding:8px 14px 8px 8px}
+#rzeczy input[type=text]{font:700 clamp(18px,2.3vw,28px) "Space Grotesk",sans-serif;padding-inline:6px;min-height:56px}
+#rzeczy .z input[type=text]{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+#info{margin-top:18px;font-weight:600;min-height:1.5em}
+</style>
+<section id="dzis"><div class="glowa"><div><h2 id="dzT">Trzy rzeczy na dziś</h2><p id="dzD" class="mono" style="margin-top:10px"></p></div>
+<div class="rzad"><button class="lek" id="dzP" aria-label="Poprzedni dzień">←</button><button class="lek" id="dz0">Dziś</button><button class="lek" id="dzN" aria-label="Następny dzień">→</button></div></div>
+<div id="rzeczy"></div><p id="info" aria-live="polite"></p></section>
+
+<style>
+#tydz{background:var(--biel)}
+#dni{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dz{background:#fff;border-radius:16px;padding:12px;min-height:170px;display:flex;flex-direction:column;gap:8px}
+.dz.t{background:var(--graf);color:var(--biel)}.dz>b{font:700 17px "Space Grotesk",sans-serif}.dz>b span{opacity:.6}
+.wp{border-radius:10px;padding:8px 10px;background:var(--lav);color:var(--graf);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.wp[data-t=Nagranie]{background:var(--fio);color:#fff}.wp.z{opacity:.5}.wp.z span{text-decoration:line-through}
+.wp small{display:block;font-size:13px;font-weight:600}.wp .rzad{margin:2px -8px -6px;justify-content:space-between;gap:0}.wp input[type=checkbox]{width:24px;height:24px;margin:10px;border-radius:7px}.wp input:checked{background:var(--graf);border-color:var(--graf)}
+.dz>button{margin-top:auto;background:none;color:inherit;padding:0;text-align:left;font-size:14px;opacity:.75}
+#dodT{display:grid;grid-template-columns:150px 130px minmax(0,1fr) auto auto;gap:8px;align-items:end;margin-top:18px}
+#dodT input,#dodT select,.ciemne2 input{box-shadow:inset 0 0 0 1.5px #1B1B2433}
+@media(max-width:900px){#dni{grid-template-columns:minmax(0,1fr)}.dz{min-height:0}.dz>button{margin:0}#dodT{grid-template-columns:1fr 1fr}#dodT label:nth-child(3){grid-column:1/-1}}
+</style>
+<section id="tydz"><div class="glowa"><div><h2>Posty i nagrania</h2><p id="tyD" class="mono" style="margin-top:10px"></p></div>
+<div class="rzad"><button class="lek" id="tyP" aria-label="Poprzedni tydzień">←</button><button class="lek" id="tyN" aria-label="Następny tydzień">→</button></div></div>
+<div id="dni"></div>
+<form id="dodT"><label class="pole">Dzień<select id="ftD"></select></label><label class="pole">Co<select id="ftT"><option>Rolka</option><option>Post</option><option>Karuzela</option><option>Relacja</option><option>Nagranie</option></select></label><label class="pole">O czym<input type="text" id="ftO" maxlength="160" placeholder="np. kulisy pakowania zamówień"></label><button>Dodaj</button><button type="button" class="lek" id="pomysl">Podrzuć pomysł</button></form></section>
+
+<style>
+#liczby{color:var(--biel);background:var(--graf)}
+.dwa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}@media(max-width:900px){.dwa{grid-template-columns:minmax(0,1fr)}}
+.cel{padding:18px 0;border-bottom:1px solid #C6BDFB40}.cel .duze{font:700 clamp(32px,4vw,48px)/1.1 "Space Grotesk",sans-serif;color:var(--lav)}
+.cel .rzad{justify-content:space-between}.tor{height:14px;border-radius:7px;background:#C6BDFB2e;margin:10px 0;overflow:hidden}.tor i{display:block;height:100%;background:var(--lav);border-radius:7px;transition:width .5s}
+.cel p{color:#dcd7f5;font-size:15px}.cel label{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px}.cel label input{width:140px!important}
+.fm{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:20px}#fk{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}
+@media(max-width:560px){.fm,#fk{grid-template-columns:1fr 1fr}.fm label:first-child,.fm button{grid-column:1/-1}}
+#liczby form button{background:var(--lav);color:var(--graf)}
+#mies{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px;margin:20px 0}
+#mies button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:end;gap:6px;height:100%;text-align:center;font:500 13px "IBM Plex Mono",monospace}
+#mies button:focus-visible{outline:3px solid #fff}#mies i{display:block;border-radius:5px 5px 0 0;background:var(--fio);min-height:3px}#mies .t{color:var(--lav)}#mies .t i{background:var(--lav)}
+#wpl{list-style:none;margin:14px 0 0;padding:0}#wpl li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #C6BDFB40;padding-left:2px}#wpl li span{flex:1;overflow-wrap:anywhere}
+.pusto{color:#dcd7f5;margin-top:14px}
+</style>
+<section id="liczby" class="ciemne"><div class="dwa">
+<div><h2>Cele</h2><div id="cele"></div>
+<form class="fm" id="fc"><label class="pole">Cel<input type="text" id="fcN" maxlength="60" placeholder="np. zapisy na newsletter" required></label><label class="pole">Mam<input type="number" id="fcS" min="0" step="any" placeholder="0"></label><label class="pole">Chcę mieć<input type="number" id="fcC" min="0" step="any" placeholder="500" required></label><button>Dodaj</button></form></div>
+<div><div class="rzad" style="justify-content:space-between"><h2>Kasa</h2><b id="kaM" style="font-size:18px"></b></div>
+<div class="cel" style="border:0;padding-bottom:0"><div class="duze" id="kaS"></div><div class="tor"><i id="kaT"></i></div><p id="kaI"></p><label for="kaC">Plan na ten miesiąc (zł)<input type="number" id="kaC" min="0" step="any" placeholder="0"></label></div>
+<div id="mies"></div>
+<form class="fm" id="fk"><label class="pole">Skąd<input type="text" id="fkO" maxlength="80" placeholder="np. zlecenie od klientki" required></label><label class="pole">Ile zł<input type="number" id="fkK" min="0" step="any" required></label><button>Dopisz</button></form><ul id="wpl"></ul></div>
+</div></section>
+
+<style>
+#stopka{background:var(--lav)}#stopka .dwa{align-items:start}#stopka a{color:inherit;font-weight:600}#stopka p+p{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font-size:22px;margin-right:10px}details[open] summary::before{content:"–"}
+#spr{background:var(--biel);border-radius:16px;padding:18px;margin-top:18px}#auto{list-style:none;padding:0;margin:8px 0}#auto li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #1B1B2433;padding:4px 0}#przyp{background:var(--fio);color:#fff;padding:12px var(--g);display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600}#przyp[hidden]{display:none}#przyp button{background:#fff;color:var(--graf)}#przyp button+button{background:none;color:#fff}
+details textarea{height:90px;margin:10px 0;font-size:16px}#dymek{position:fixed;left:50%;bottom:20px;translate:-50% 0;display:none;gap:14px;align-items:center;max-width:none;width:max-content;background:var(--fio);color:#fff;border-radius:26px;padding:6px 8px 6px 20px;z-index:9}#dymek button{background:#fff;color:var(--graf)}
+</style>
+<section id="stopka"><div class="dwa"><div><h2>Kopia zapasowa</h2>
+<p style="margin-top:16px">Wpisy są tylko w tej przeglądarce. Ja ich nie widzę i nie odzyskam, jeśli wyczyścisz historię albo zmienisz telefon. Dlatego raz na jakiś czas pobierz kopię.</p>
+<p id="kopK" class="mono"></p>
+<div class="rzad" style="flex-wrap:wrap;margin-top:18px"><button id="eks">Pobierz kopię</button><button class="lek" id="imp">Wczytaj kopię</button><input type="file" id="plik" accept=".json,application/json,text/plain" hidden></div>
+<div id="spr" hidden><p><b>Ta kopia zawiera:</b> <span id="sprT"></span></p><p>Zastąpi wszystko, co masz teraz w planerze.</p><div class="rzad" style="margin-top:12px;flex-wrap:wrap"><button id="sprO">Zastąp moje dane</button><button class="lek" id="sprN">Anuluj</button></div></div></div>
+<div><details><summary>Automatyczne kopie z ostatnich dni</summary><p>Planer sam zapisuje stan z początku każdego dnia, w którym go otwierasz. Trzyma siedem ostatnich, w tej samej przeglądarce.</p><ul id="auto"></ul></details>
+<details><summary>Plik się nie pobiera? Skopiuj tekst</summary><p>Skopiuj tekst i wyślij go sobie. Na drugim urządzeniu wklej go tutaj i wczytaj.</p><textarea id="kop" aria-label="Tekst kopii"></textarea><div class="rzad" style="flex-wrap:wrap"><button id="kopR">Skopiuj tekst</button><button class="lek" id="kopW">Wczytaj wklejony</button></div></details>
+<details><summary>Ikona planera na telefonie</summary><p>iPhone: w Safari kliknij Udostępnij, potem „Do ekranu początkowego”. Android: w Chrome menu z trzema kropkami, potem „Dodaj do ekranu głównego”. Najlepiej zrób to, zanim zaczniesz wpisywać, bo na iPhonie ikona ma osobną pamięć. Jeśli już coś masz, pobierz kopię i wczytaj ją po otwarciu z ikony.</p></details>
+<div class="rzad" style="flex-wrap:wrap;margin-top:12px"><button class="lek" id="jeszcze">Pokaż wstęp jeszcze raz</button><button class="lek" id="czysc">Wyczyść planer</button></div>
+<p style="margin-top:24px">Zrobiła Ania, <a href="https://www.instagram.com/aniamakescontent/">@aniamakescontent</a>. <a href="/polityka-prywatnosci/">Polityka prywatności</a></p></div></div></section>
+<div id="dymek" role="status"><span></span><button>Cofnij</button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='moj2027',R=2027;
+const MIES=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const MD=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const DT=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+const POMYSLY=['Jak wygląda Twój wtorek, godzina po godzinie','Pytanie, które klientki zadają Ci najczęściej, i Twoja odpowiedź','Ile naprawdę trwa zrobienie jednej rzeczy, którą sprzedajesz','Pomyłka z tego roku i ile Cię kosztowała','Przed i po u jednej klientki (za jej zgodą)','Co jest w cenie, a czego nie widać','Twoje miejsce pracy bez sprzątania','Rzecz, której już nie robisz, i dlaczego','Trzy pytania, które zadajesz przed przyjęciem zlecenia','Dla kogo Twoja oferta się nie nadaje','Skąd wziął się Twój cennik','Jedno narzędzie, za które płacisz co miesiąc, i po co','Wiadomość od klientki, która poprawiła Ci dzień (za jej zgodą)','Jak zaczynałaś: pierwsze zdjęcie, pierwszy produkt, pierwsza cena','Jedna rada z branży, z którą się nie zgadzasz'];
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dt=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>(+n||0).toLocaleString('pl-PL',{maximumFractionDigits:2}),uid=()=>Math.random().toString(36).slice(2,9);
+const odm=(n,a,b,c)=>n==1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+const P=R+'-01-01',O=R+'-12-31',wRok=s=>s<P?P:s>O?O:s, DEMO=location.hash=='#demo',dzisiaj=()=>DEMO?'2027-02-16':iso(new Date());
+const num=x=>Number.isFinite(+x)?Math.max(0,+x):0,ob=x=>x&&typeof x=='object'&&!Array.isArray(x)?x:{},ar=x=>Array.isArray(x)?x:[];
+function czysc(d){d=ob(d);const w={v:1,dni:{},tydz:{},cele:[],plan:{},kasa:[]},D=/^\d{4}-\d\d-\d\d$/;
+  for(const k in ob(d.dni))if(D.test(k))w.dni[k]=[0,1,2].map(i=>{const r=ob(ar(d.dni[k])[i]);return{t:String(r.t||''),d:!!r.d}});
+  for(const k in ob(d.tydz))if(D.test(k))w.tydz[k]=ar(d.tydz[k]).map(r=>({id:uid(),typ:String(ob(r).typ||'Post'),t:String(ob(r).t||''),d:!!ob(r).d}));
+  w.cele=ar(d.cele).map(r=>({id:uid(),n:String(ob(r).n||''),s:num(ob(r).s),c:num(ob(r).c)}));
+  for(const k in ob(d.plan))if(+k>=0&&+k<12)w.plan[k]=num(d.plan[k]);
+  w.kasa=ar(d.kasa).map(r=>({id:uid(),m:Math.min(11,num(ob(r).m)|0),k:num(ob(r).k),o:String(ob(r).o||'')}));return w}
+function przyklad(){const t=wRok(dzisiaj()),dni={};for(let i=0;i<46;i++)if(i%6!=4)dni[plus(P,i)]=[{t:'gotowe',d:1}];
+  dni[t]=[{t:'Odpisać trzem klientkom',d:1},{t:'Nagrać rolkę o cenniku',d:0},{t:'Wystawić faktury',d:0}];
+  return{dni,tydz:{[t]:[{typ:'Rolka',t:'Skąd wziął się mój cennik'}],[plus(t,1)]:[{typ:'Nagranie',t:'Zdjęcia nowej kolekcji'}],[plus(t,2)]:[{typ:'Karuzela',t:'5 pytań od klientek'}],[plus(t,-1)]:[{typ:'Relacja',t:'Pakowanie zamówień',d:1}]},
+  cele:[{n:'Zapisy na newsletter',s:140,c:500},{n:'Stałe klientki',s:4,c:10}],plan:{0:8000,1:8000,2:9000},kasa:[{m:0,k:6100,o:'Zlecenia'},{m:0,k:1300,o:'Sklep'},{m:1,k:3200,o:'Zlecenie od klientki'},{m:1,k:1450,o:'Sklep'}]}}
+let S,byl=false;
+try{const z=localStorage.getItem(KEY);byl=!!z;S=czysc(z?JSON.parse(z):{})}catch(e){S=czysc({})}
+if(DEMO){S=czysc(przyklad());byl=false}
+const zapisz=()=>{if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){powiedz('Ta przeglądarka nie zapisuje danych. Zrób kopię na dole strony.')}};
+let dzien=wRok(dzisiaj()),mc=dt(dzien).getMonth();
+const pon=s=>plus(s,-((dt(s).getDay()+6)%7));let tyd=pon(dzien);
+
+let tm;function powiedz(t,cof){const d=$('dymek');d.children[0].textContent=t;d.children[1].style.display=cof?'':'none';d.children[1].onclick=()=>{cof();d.style.display='none';zapisz();wszystko()};d.style.display='flex';d.style.padding=cof?'':'14px 22px';clearTimeout(tm);tm=setTimeout(()=>d.style.display='none',6000)}
+function usun(l,id){const i=l.findIndex(r=>r.id==id);if(i<0)return;const[r]=l.splice(i,1);zapisz();wszystko();powiedz('Usunięte',()=>l.splice(i,0,r))}
+
+const zrob=k=>{const l=(S.dni[k]||[]).filter(r=>r.t.trim());return l.length>0&&l.every(r=>r.d)};
+function mapa(){const g=[];for(let i=0;i<365;i++)g.push(zrob(plus(P,i)));window.Rok={gotowe:g,wyb:Math.round((dt(dzien)-dt(P))/864e5)};dispatchEvent(new Event('rok'));
+  const n=g.filter(Boolean).length,t=dzisiaj(),roz=Math.round((dt(P)-dt(t))/864e5),zost=Math.round((dt(O)-dt(t))/864e5)+1;
+  $('stan').textContent=(roz>0?`Start za ${roz} ${odm(roz,'dzień','dni','dni')}. `:zost>0?`Zostało ${zost} ${odm(zost,'dzień','dni','dni')}. `:'Rok zamknięty. ')+`Odhaczone dni: ${n}.`+(DEMO?' To przykładowe dane.':'')}
+function info(){const l=(S.dni[dzien]||[]).filter(r=>r.t.trim());$('info').textContent=zrob(dzien)?'Dzień odhaczony. Kafelek na górze się świeci.':l.length?`Zostało: ${l.filter(r=>!r.d).length}.`:'Wpisz do trzech rzeczy. Gdy odhaczysz wszystkie, kafelek tego dnia zaświeci się na górze.'}
+function rDzien(){const d=dt(dzien),t=dzien==dzisiaj();$('dzT').textContent=t?'Trzy rzeczy na dziś':`Trzy rzeczy na ${d.getDate()} ${MD[d.getMonth()]}`;
+  $('dzD').textContent=`${DT[d.getDay()]}, ${d.getDate()} ${MD[d.getMonth()]} ${R}`;$('dz0').textContent=dzisiaj()<P?'1 stycznia':'Dziś';$('dzP').disabled=dzien==P;$('dzN').disabled=dzien==O;
+  const PH=['Najważniejsza','Druga','Trzecia, jeśli starczy dnia'];
+  $('rzeczy').innerHTML=[0,1,2].map(i=>{const r=(S.dni[dzien]||[])[i]||{t:'',d:0};return`<div class="rzad ${r.d?'z':''}"><input type="checkbox" id="r${i}d" aria-label="Zrobione: rzecz ${i+1}" ${r.d?'checked':''}><input type="text" id="r${i}t" aria-label="Rzecz ${i+1}" maxlength="120" value="${esc(r.t)}" placeholder="${PH[i]}"></div>`}).join('');info()}
+$('rzeczy').oninput=e=>{const i=+e.target.id[1],l=S.dni[dzien]||=[0,1,2].map(()=>({t:'',d:false}));if(e.target.type=='checkbox'){l[i].d=e.target.checked;e.target.parentNode.classList.toggle('z',l[i].d)}else l[i].t=e.target.value;zapisz();mapa();info()};
+const idz=s=>{dzien=wRok(s);tyd=pon(dzien);rDzien();rTydz();mapa()};
+$('dzP').onclick=()=>idz(plus(dzien,-1));$('dzN').onclick=()=>idz(plus(dzien,1));$('dz0').onclick=()=>idz(dzisiaj());
+addEventListener('wybierz',e=>{idz(plus(P,e.detail));$('dzis').scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+const KR=['pon.','wt.','śr.','czw.','pt.','sob.','niedz.'];
+function rTydz(){const ds=KR.map((_,i)=>plus(tyd,i)),a=dt(ds[0]),b=dt(ds[6]),w=$('ftD').value;
+  $('tyD').textContent=`${a.getDate()} ${MD[a.getMonth()]} – ${b.getDate()} ${MD[b.getMonth()]} ${b.getFullYear()}`;$('tyP').disabled=ds[0]<=P;$('tyN').disabled=ds[6]>=O;
+  $('dni').innerHTML=ds.map((s,i)=>`<div class="dz ${s==dzisiaj()?'t':''}"><b>${KR[i]} <span>${dt(s).getDate()}.${p2(dt(s).getMonth()+1)}</span></b>${(S.tydz[s]||[]).map(r=>`<div class="wp ${r.d?'z':''}" data-t="${esc(r.typ)}"><small>${esc(r.typ)}</small><span>${esc(r.t)}</span><div class="rzad"><input type="checkbox" data-z="${r.id}" data-s="${s}" aria-label="Zrobione: ${esc(r.t)}" ${r.d?'checked':''}><button class="iks" data-u="${r.id}" data-s="${s}" aria-label="Usuń: ${esc(r.t)}">×</button></div></div>`).join('')}<button data-d="${s}">+ dodaj</button></div>`).join('');
+  $('ftD').innerHTML=ds.map((s,i)=>`<option value="${s}">${KR[i]} ${dt(s).getDate()}.${p2(dt(s).getMonth()+1)}</option>`).join('');$('ftD').value=ds.includes(w)?w:ds.includes(dzien)?dzien:ds[0]}
+$('dni').onclick=e=>{const d=e.target.dataset;if(d.d){$('ftD').value=d.d;$('ftO').focus()}if(d.u)usun(S.tydz[d.s],d.u);if(d.z){const r=S.tydz[d.s].find(r=>r.id==d.z);r.d=e.target.checked;e.target.closest('.wp').classList.toggle('z',r.d);zapisz()}};
+$('tyP').onclick=()=>{tyd=plus(tyd,-7);rTydz()};$('tyN').onclick=()=>{tyd=plus(tyd,7);rTydz()};
+$('dodT').onsubmit=e=>{e.preventDefault();const t=$('ftO').value.trim();if(!t){$('ftO').focus();return}(S.tydz[$('ftD').value]||=[]).push({id:uid(),typ:$('ftT').value,t,d:false});$('ftO').value='';zapisz();rTydz()};
+let pi=Math.random()*POMYSLY.length|0;$('pomysl').onclick=()=>{$('ftO').value=POMYSLY[pi++%POMYSLY.length]};
+
+function rCele(){const t=wRok(dzisiaj()),tyg=Math.max(1,Math.ceil(((dt(O)-dt(t))/864e5+1)/7));
+  $('cele').innerHTML=S.cele.map(c=>{const z=Math.max(0,c.c-c.s),x=z/tyg;return`<div class="cel"><div class="rzad"><h3>${esc(c.n)}</h3><button class="iks" data-u="${c.id}" aria-label="Usuń cel: ${esc(c.n)}">×</button></div><div class="duze">${nf(c.s)} z ${nf(c.c)}</div><div class="tor"><i style="width:${c.c?Math.min(100,c.s/c.c*100):0}%"></i></div><p>${z?`Brakuje ${nf(z)}. To około ${nf(x>=10?Math.ceil(x):Math.ceil(x*10)/10)} na tydzień do końca roku.`:'Zrobione. Możesz podnieść poprzeczkę.'}</p><label>Mam teraz<input type="number" min="0" step="any" id="c${c.id}" data-c="${c.id}" value="${c.s}"></label></div>`}).join('')||'<p class="pusto">Wpisz coś, co da się policzyć: zapisy, klientki, obserwujące. Strona sama przeliczy, ile to wychodzi na tydzień.</p>'}
+$('cele').onclick=e=>{if(e.target.dataset.u)usun(S.cele,e.target.dataset.u)};
+$('cele').onchange=e=>{const c=S.cele.find(c=>c.id==e.target.dataset.c);if(c){c.s=num(e.target.value);zapisz();rCele()}};
+$('fc').onsubmit=e=>{e.preventDefault();const n=$('fcN').value.trim(),c=num($('fcC').value);if(!n||!c)return;S.cele.push({id:uid(),n,s:num($('fcS').value),c});e.target.reset();zapisz();rCele()};
+
+const suma=m=>S.kasa.filter(r=>r.m==m).reduce((a,r)=>a+r.k,0);
+function rKasa(form=true){const s=suma(mc),p=S.plan[mc]||0,all=MIES.map((_,m)=>suma(m)),mx=Math.max(1,...all,...MIES.map((_,m)=>S.plan[m]||0));
+  $('kaM').textContent=MIES[mc];$('kaS').textContent=nf(s)+' zł';$('kaT').style.width=(p?Math.min(100,s/p*100):0)+'%';
+  $('kaI').textContent=(p?(s>=p?`Plan zrobiony, ${nf(s-p)} zł ponad.`:`Do planu brakuje ${nf(p-s)} zł.`):'Wpisz plan, a policzę, ile brakuje.')+` Cały rok: ${nf(all.reduce((a,b)=>a+b))} zł.`;if(form)$('kaC').value=p||'';
+  $('mies').innerHTML=MIES.map((m,i)=>`<button class="${i==mc?'t':''}" data-m="${i}" aria-label="${m}: ${nf(all[i])} zł"><i style="height:${all[i]/mx*100}%"></i>${i+1}</button>`).join('');
+  $('wpl').innerHTML=S.kasa.filter(r=>r.m==mc).map(r=>`<li><span>${esc(r.o)}</span><b>${nf(r.k)} zł</b><button class="iks" data-u="${r.id}" aria-label="Usuń: ${esc(r.o)}">×</button></li>`).join('')}
+$('mies').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mc=+b.dataset.m;rKasa();$('mies').children[mc].focus()}};
+$('kaC').oninput=e=>{S.plan[mc]=num(e.target.value);zapisz();rKasa(false)};$('wpl').onclick=e=>{if(e.target.dataset.u)usun(S.kasa,e.target.dataset.u)};
+$('fk').onsubmit=e=>{e.preventDefault();const k=num($('fkK').value),o=$('fkO').value.trim();if(!k||!o)return;S.kasa.push({id:uid(),m:mc,k,o});e.target.reset();zapisz();rKasa()};
+/* ---- Kopie zapasowe ---- */
+const KK=KEY+'-kopie',KE=KEY+'-eksport',czyt=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},pisz=(k,v)=>{if(!DEMO)try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const pusty=d=>!Object.values(d.dni).some(l=>l.some(r=>r.t))&&!Object.values(d.tydz).some(l=>l.length)&&!d.cele.length&&!d.kasa.length&&!Object.values(d.plan).some(Boolean);
+const opis=d=>{const a=Object.values(d.dni).filter(l=>l.some(r=>r.t)).length,b=Object.values(d.tydz).reduce((x,l)=>x+l.length,0);return`${a} ${odm(a,'dzień','dni','dni')} z wpisami, ${b} ${odm(b,'post lub nagranie','posty i nagrania','postów i nagrań')}, ${d.cele.length} ${odm(d.cele.length,'cel','cele','celów')}, ${d.kasa.length} ${odm(d.kasa.length,'wpis','wpisy','wpisów')} w kasie.`};
+function autoKopia(etykieta){if(DEMO||pusty(S))return;const l=ar(czyt(KK,[])),d=dzisiaj();if(!etykieta&&l.some(k=>k.d==d&&!k.e))return;l.unshift({d,e:etykieta||'',s:JSON.parse(JSON.stringify(S))});pisz(KK,l.slice(0,7))}
+const paczka=()=>JSON.stringify({aplikacja:'moj-2027',v:1,data:dzisiaj(),dane:S},null,1);
+function odczyt(t){const j=JSON.parse(t),d=j?.aplikacja=='moj-2027'?j.dane:j;if(!d||d.v!=1)throw 0;return czysc(d)}
+function podmien(n,co){autoKopia('przed zmianą');const st=S;S=n;zapisz();wszystko();powiedz(co,()=>{S=st})}
+function eksport(){const u=URL.createObjectURL(new Blob([paczka()],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=`moj-2027-kopia-${dzisiaj()}.json`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);pisz(KE,dzisiaj());rKopie();powiedz('Kopia pobrana. Znajdziesz ją w pobranych plikach.')}
+function rKopie(){const e=czyt(KE,null);$('kopK').textContent=e?`Ostatnio pobrana: ${dt(e).toLocaleDateString('pl-PL')}`:'Jeszcze nie pobrałaś kopii.';$('przyp').hidden=true;
+  $('auto').innerHTML=ar(czyt(KK,[])).map((k,i)=>`<li><span>${esc(dt(k.d).toLocaleDateString('pl-PL'))}${k.e?', '+esc(k.e):''}</span><button class="lek" data-k="${i}">Przywróć</button></li>`).join('')||'<li>Pierwsza pojawi się, gdy wrócisz tu z wpisami.</li>'}
+$('eks').onclick=$('prT').onclick=eksport;$('imp').onclick=()=>$('plik').click();
+let czeka;const sprawdz=t=>{try{czeka=odczyt(t)}catch(e){powiedz('To nie wygląda na kopię z planera');return}$('sprT').textContent=opis(czeka);$('spr').hidden=false;$('sprO').focus();$('spr').scrollIntoView({block:'center'})};
+$('plik').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)sprawdz(await f.text())};
+$('sprO').onclick=()=>{$('spr').hidden=true;podmien(czeka,'Kopia wczytana');rKopie()};$('sprN').onclick=()=>{$('spr').hidden=true};
+$('auto').onclick=e=>{const k=ar(czyt(KK,[]))[e.target.dataset?.k];if(k){podmien(czysc(k.s),'Przywrócone');rKopie()}};
+$('kopR').onclick=async()=>{$('kop').value=paczka();$('kop').select();try{await navigator.clipboard.writeText($('kop').value);powiedz('Kopia jest w schowku')}catch(e){powiedz('Skopiuj zaznaczony tekst')}pisz(KE,dzisiaj());$('kopK').textContent='Ostatnio pobrana: dziś'};
+$('kopW').onclick=()=>sprawdz($('kop').value);
+$('czysc').onclick=()=>{podmien(czysc({}),'Planer jest pusty');rKopie()};
+$('prN').onclick=()=>{pisz(KEY+'-pozniej',plus(dzisiaj(),7));$('przyp').hidden=true};
+autoKopia();rKopie();
+{const l=ar(czyt(KK,[])),e=czyt(KE,null)||l.at(-1)?.d,p=czyt(KEY+'-pozniej','');if(!DEMO&&e&&!pusty(S)&&plus(e,14)<=dzisiaj()&&p<=dzisiaj())$('przyp').hidden=false}
+addEventListener('storage',e=>{if(e.key==KEY&&!DEMO){try{S=czysc(JSON.parse(e.newValue||'{}'))}catch(x){return}wszystko()}});
+document.addEventListener('input',()=>navigator.storage?.persist?.().catch(()=>{}),{once:true});
+
+/* wejście */
+const spok=matchMedia('(prefers-reduced-motion:reduce)').matches;
+window.wejdz=()=>{if(!document.body.classList.contains('wstep'))return;document.body.classList.remove('wstep');scrollTo(0,0);zapisz();dispatchEvent(new Event('wejscie'))};
+window.pokazWstep=()=>{scrollTo(0,0);document.body.classList.add('wstep');$('wejdz').textContent='Pomiń';dispatchEvent(new Event('wstep'))};
+$('wejdz').onclick=wejdz;$('jeszcze').onclick=pokazWstep;
+function wszystko(){rDzien();rTydz();rCele();rKasa();mapa()}
+wszystko();
+if((!byl&&!spok)||location.hash=='#wstep')document.body.classList.add('wstep');
+setTimeout(()=>{if(!window.scena){$('zapas').style.display='grid';$('c').style.display='none';wejdz()}},9000);
+}
+</script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from './RoundedBoxGeometry.js';
+const $=id=>document.getElementById(id), N=365;
+const q=new URLSearchParams(location.search), el=$('gora');
+
+/* ---- Teksty: tu zmieniasz napisy ---- */
+const MIES=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+const FINAL='365 dni.', PODPIS='Na razie wszystkie wolne.';
+/* ---- Czas w sekundach ---- */
+const ROZPAD=2.0, SYPIE=2.7, LOT=1.15, KONIEC=ROZPAD+SYPIE+LOT, FALA=KONIEC+.5;
+
+const DNI=[31,28,31,30,31,30,31,31,30,31,30,31], dzien=[], mies=[];
+DNI.forEach((n,m)=>{for(let d=1;d<=n;d++){dzien.push(d);mies.push(m)}});
+
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2, out=x=>1-(1-x)**3;
+let sd=7; const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const R=Array.from({length:N},()=>[rnd(),rnd(),rnd(),rnd()]);
+
+/* Cyfry 2027 na siatce: razem dokładnie 365 pól */
+const G={2:['.#######.','#########','#########','###...###','.....####','.....####','....#####','...#####.','..#####..','.#####...','.####....','####.....','#########','#########','#########'],
+0:['.#######.','#########','#########','###...###','###...###','###...###','###...###','###...###','###...###','###...###','###...###','###...###','#########','#########','.#######.'],
+7:['#########','#########','#########','.....####','.....####','....####.','....####.','...####..','...####..','..####...','..####...','.####....','.####....','.###.....','.###.....']};
+function cele(pion){
+  const out=[], dx=11, H=15;
+  [2,0,2,7].forEach((z,k)=>{const cx=pion?(k%2-.5)*dx:(k-1.5)*dx, cy=pion?(k<2?9:-9):0, l=[];
+    G[z].forEach((w,y)=>[...w].forEach((ch,x)=>ch=='#'&&l.push([cx+x-4,cy+(H-1)/2-y])));
+    l.sort((a,b)=>a[0]-b[0]||b[1]-a[1]); out.push(...l)});
+  return out;
+}
+window.__pola=cele(false).length;
+
+const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true});
+const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,200), grp=new THREE.Group(); sc.add(grp);
+sc.add(new THREE.HemisphereLight(0xffffff,0xD9D3FC,2.5));
+const s1=new THREE.DirectionalLight(0xffffff,1.9); s1.position.set(-5,9,12); sc.add(s1);
+
+/* Atlas z numerami 1–31 */
+const ac=document.createElement('canvas'); ac.width=ac.height=1024; const tex=new THREE.CanvasTexture(ac); tex.anisotropy=8;
+function atlas(){const g=ac.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,1024,1024);g.fillStyle='#fff';g.font='700 88px "Space Grotesk",sans-serif';g.textAlign='center';g.textBaseline='middle';
+  for(let d=1;d<=31;d++)g.fillText(d,(d%6)*170+85,Math.floor(d/6)*170+91);tex.needsUpdate=true}
+
+const geo=new RoundedBoxGeometry(.9,.9,.26,4,.12);
+const aP=new Float32Array(N*3), aT=new Float32Array(N*3), aP2=new Float32Array(N*3), aT2=new Float32Array(N*3), aD=new Float32Array(N);
+dzien.forEach((d,i)=>aD[i]=d);
+geo.setAttribute('kP',new THREE.InstancedBufferAttribute(aP,3)); geo.setAttribute('kT',new THREE.InstancedBufferAttribute(aT,3)); for(const [k,v] of [['kP2',aP2],['kT2',aT2]])geo.setAttribute(k,new THREE.InstancedBufferAttribute(v,3)); geo.setAttribute('dz',new THREE.InstancedBufferAttribute(aD,1));
+const U={atl:{value:tex}};
+const mat=new THREE.MeshStandardMaterial({roughness:.42,metalness:0});
+mat.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader='attribute vec3 kP,kT,kP2,kT2;attribute float dz;varying vec3 vP,vK,vT,vK2,vT2;varying float vD;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vK=kP;vT=kT;vK2=kP2;vT2=kT2;vD=dz;');
+  s.fragmentShader='uniform sampler2D atl;varying vec3 vP,vK,vT,vK2,vT2;varying float vD;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+   bool przod=vP.z>0.;vec2 p=vP.xy;if(!przod)p.x=-p.x;
+   float d=floor(vD+.5);vec2 kom=vec2(mod(d,6.),floor(d/6.));
+   vec2 uv=(kom*170.+85.+vec2(p.x,-p.y)/.9*150.)/1024.;uv.y=1.-uv.y;
+   float a=abs(vP.z)>.1?texture2D(atl,uv).r:0.;
+   diffuseColor.rgb=mix(przod?vK:vK2,przod?vT:vT2,a);`)};
+const im=new THREE.InstancedMesh(geo,mat,N); im.frustumCulled=false; grp.add(im);
+
+const K=h=>new THREE.Color(h), LAV=K('#C6BDFB'),GRA=K('#1B1B24'),BIE=K('#F6F5F1'),FIO=K('#6354A8');
+const PRZ=GRA.clone().lerp(FIO,.42);
+/* przód kafelka: gradient roku (dzień odhaczony), tył: przygaszony fiolet (dzień wolny), biały: wybrany */
+const kol=u=>{const st=[FIO,LAV,BIE],k=Math.min(1,Math.floor(u*2));return st[k].clone().lerp(st[k+1],u*2-k)};
+const wpisz=(c,P,Tt,i)=>{c.toArray(P,i*3);(.3*c.r+.59*c.g+.11*c.b>.3?GRA:BIE).toArray(Tt,i*3)};
+function motyw(){for(let i=0;i<N;i++){const w=app&&i==Rok.wyb;wpisz(w?K('#fff'):kol(i/(N-1)),aP,aT,i);wpisz(w?K('#fff'):app||appK>.01?PRZ:kol(1-i/(N-1)),aP2,aT2,i);if(!w&&app)LAV.toArray(aT2,i*3)}
+  for(const k of ['kP','kT','kP2','kT2'])geo.attributes[k].needsUpdate=true}
+let app=!document.body.classList.contains('wstep'), appK=app?1:0;
+
+let cel, pion, W=1, H=1, odl=40;
+const cur=[]; let odlC=0;
+function rozmiar(){W=el.clientWidth;H=el.clientHeight;pion=!app&&W<H;cel=cele(pion);if(!cur.length)cel.forEach(c=>cur.push([...c]));
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W,H,false);cam.aspect=W/H;const tg=Math.tan(16*Math.PI/180);
+  odl=app?Math.max(46/(2*tg*cam.aspect),19/(2*tg)):pion?Math.max(24/(2*tg*cam.aspect),42/(2*tg)/.62):Math.max(51/(2*tg*cam.aspect),15/(2*tg)/.42);
+  if(!odlC)odlC=odl;cam.updateProjectionMatrix()}
+
+/* Pozycja kafelka na wstędze (spirala) */
+const T=new THREE.Vector3(),Wd=new THREE.Vector3(),Nn=new THREE.Vector3(),M4=new THREE.Matrix4(),X=new THREE.Vector3(1,0,0);
+function wstega(i,t,p,qt){
+  const r=Math.floor(i/7),c=i%7-3, e=out(cl((t+.35)/3.2)), u=r/52+(1-e)*.75, ob=2.1*2*Math.PI;
+  const a=u*ob+t*.75+.6, rad=5.6+1.6*Math.sin(u*2.2), sp=46, x=(u-.5)*sp, y=Math.cos(a)*rad, z=Math.sin(a)*rad;
+  T.set(sp,-Math.sin(a)*rad*ob,Math.cos(a)*rad*ob).normalize();
+  Wd.copy(X).addScaledVector(T,-T.x).normalize(); Nn.crossVectors(Wd,T);
+  p.set(x,y,z).addScaledVector(Wd,c*1.72);
+  M4.makeBasis(Wd,T,Nn); qt.setFromRotationMatrix(M4);
+}
+/* Kursor: sprężyste przewracanie */
+const kat=new Float32Array(N),vel=new Float32Array(N),chce=new Float32Array(N),ost=new Float32Array(N).fill(-9),px=new Float32Array(N),pv=new Float32Array(N);
+const mysz={x:99,y:99,on:false},ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),v2=new THREE.Vector2(),hit=new THREE.Vector3();let par=[0,0];
+function rusz(e){const b=el.getBoundingClientRect();v2.set((e.clientX-b.left)/W*2-1,1-(e.clientY-b.top)/H*2);par=[v2.x,v2.y];ray.setFromCamera(v2,cam);if(ray.ray.intersectPlane(pl,hit)){grp.worldToLocal(hit);mysz.x=hit.x;mysz.y=hit.y;mysz.on=true}}
+el.addEventListener('pointermove',rusz);el.addEventListener('pointerdown',rusz);
+const najbl=()=>{let j=-1,m=1.1;cur.forEach((c,i)=>{const d=Math.hypot(c[0]-mysz.x,c[1]-mysz.y);if(d<m){m=d;j=i}});return j};
+$('c').addEventListener('click',e=>{if(!app)return;rusz(e);const i=najbl();if(i>=0)dispatchEvent(new CustomEvent('wybierz',{detail:i}))});
+function fizyka(t,dt){for(let i=0;i<N;i++){
+  if(!app&&t>KONIEC&&mysz.on){const d=Math.hypot(cur[i][0]-mysz.x,cur[i][1]-mysz.y);if(d<2.1&&t-ost[i]>.7){ost[i]=t;chce[i]+=Math.PI;pv[i]+=9*(1-d/2.6)}}
+  vel[i]+=((chce[i]-kat[i])*70-vel[i]*9)*dt;kat[i]+=vel[i]*dt;pv[i]+=(-px[i]*60-pv[i]*7)*dt;px[i]+=pv[i]*dt}mysz.on=false;for(let i=0;i<N;i++)for(const x of [0,1])cur[i][x]+=(cel[i][x]-cur[i][x])*Math.min(1,dt*6)}
+
+const p0=new THREE.Vector3(),q0=new THREE.Quaternion(),p1=new THREE.Vector3(),q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),ax=new THREE.Vector3(),S=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
+let kx=0,ky=0,gy=0;
+function rysuj(t){
+  let gotowe=0;
+  const ws=io(cl((t-1.6)/2.6)), obr=(pion?1.02:.16)*(1-io(cl((t-ROZPAD)/(SYPIE+.6)))), pod=pion?-6.8:3.4;
+  for(let i=0;i<N;i++){
+    const [a,b,c,d]=R[i], st=ROZPAD+SYPIE*i/N+a*.3, k=cl((t-st)/LOT), e=io(k);
+    wstega(i,t,p0,q0);
+    p0.applyAxisAngle(ax.set(0,0,1),obr); q0.premultiply(q2.setFromAxisAngle(ax,obr));
+    p1.set(cur[i][0],cur[i][1],0);
+    let f=kat[i];
+    if(!app)for(const s of [0]){f+=Math.PI*io(cl((t-FALA-s-(cur[i][0]+22)/44*1.1-(cur[i][1]+8)*.012)/.7))}
+    q1.setFromAxisAngle(Y,f);
+    const luz=Math.sin(k*Math.PI);
+    p0.lerp(p1,e); p0.x+=luz*(b-.5)*9; p0.y+=luz*((c-.5)*9+2.5); p0.z+=luz*(4+d*9)+px[i]+Math.abs(Math.sin(f))*1.1;
+    if(t>KONIEC)p0.z+=Math.sin(t*1.6+cur[i][0]*.35)*.12;
+    q0.slerp(q1,e); if(luz>0)q0.multiply(q2.setFromAxisAngle(ax.set(a-.5,b-.5,c-.5).normalize(),luz*4*(d>.5?1:-1)));
+    const wy=app&&i==Rok.wyb;if(wy)p0.z+=.7+Math.sin(t*2.4)*.2;const m=(1.74-.74*e)*(wy?1.25:1); M4.compose(p0,q0,S.set(m,m,m)); im.setMatrixAt(i,M4);
+    if(k>.5)gotowe=i+1;
+  }
+  im.instanceMatrix.needsUpdate=true;
+  kx+=(par[0]-kx)*.05;ky+=(par[1]-ky)*.05;
+  const z=odlC*(.74+.26*ws);
+  cam.position.set(-9*(1-ws)+kx*2.5+Math.sin(t*.5)*.6*ws,3*(1-ws)+ky*1.6,z); cam.lookAt(0,0,0);
+  gy+=((app?0:pod*ws*(pion?-1:.75)+(pion?1:0))-gy)*.09;grp.position.y=gy;
+  if(app){ren.render(sc,cam);return}
+  /* napisy */
+  const kon=t>KONIEC-.15, mm=MIES[mies[cl(gotowe-1,0,N-1)]], n=$('tyt'), txt=kon?FINAL:mm;
+  if(n.textContent!=txt)n.textContent=txt;
+  const o=cl((t-KONIEC)/.5); $('pod').textContent=kon?PODPIS:''; $('pod').style.opacity=o;
+  if(kon&&$('wejdz').textContent!='Wchodzę')$('wejdz').textContent='Wchodzę';
+  n.style.opacity=t<ROZPAD+.3?cl((t-ROZPAD+.1)/.4):1;
+  $('licz').textContent=String(gotowe).padStart(3,'0')+'/365'; $('znak').style.left=gotowe/N*100+'%';
+  ren.render(sc,cam);
+}
+let t0=0,last=0;
+function odnowa(){t0=performance.now();chce.fill(0);kat.fill(0);vel.fill(0);px.fill(0);pv.fill(0);ost.fill(-9)}
+const stan=()=>{for(let i=0;i<N;i++)chce[i]=app&&!Rok.gotowe[i]?Math.PI:0;motyw()};
+addEventListener('rok',stan);
+addEventListener('wejscie',()=>{app=true;if((performance.now()-t0)/1000<KONIEC)t0=performance.now()-KONIEC*1000;
+  px.fill(0);kat.forEach((k,i)=>{kat[i]=k%(2*Math.PI)});stan();rozmiar()});
+addEventListener('wstep',()=>{app=false;appK=0;odnowa();motyw();rozmiar();cel.forEach((c,i)=>{cur[i][0]=c[0];cur[i][1]=c[1]});odlC=odl});
+new ResizeObserver(()=>{rozmiar();if(gotowa)rysuj(teraz)}).observe(el);
+let gotowa=false,teraz=0,widac=true;new IntersectionObserver(e=>widac=e[0].isIntersecting).observe(el);
+await Promise.race([document.fonts.load('700 88px "Space Grotesk"','0123456789'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+atlas();rozmiar();odnowa();stan();if(app){t0-=60000;kat.set(chce)}
+window.scena=gotowa=true;
+const spokoj=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ren.setAnimationLoop(now=>{if(!widac)return;const dt=Math.min(.033,(now-last)/1000);last=now;teraz=Math.max(0,(now-t0)/1000);
+  odlC+=(odl-odlC)*Math.min(1,dt*(app?5:9));fizyka(teraz,spokoj?1/60:dt);rysuj(spokoj?60:teraz)});
+</script>
+</body></html>

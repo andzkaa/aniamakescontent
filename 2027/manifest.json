@@ -1,0 +1,11 @@
+{
+ "name": "Mój 2027",
+ "short_name": "Mój 2027",
+ "lang": "pl",
+ "start_url": "/2027/",
+ "scope": "/2027/",
+ "display": "standalone",
+ "background_color": "#1B1B24",
+ "theme_color": "#1B1B24",
+ "icons": [{"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]
+}
